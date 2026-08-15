@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PDF Merger</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local PDF tool</p>
+            <h1 id="app-title">PDF Merger</h1>
+          </div>
+          <div class="privacy-note">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span>Files stay in this browser</span>
+          </div>
+        </header>
+
+        <section class="drop-panel" id="dropZone">
+          <input id="fileInput" class="file-input" type="file" accept="application/pdf,.pdf" multiple>
+          <label for="fileInput" class="drop-target">
+            <span class="drop-icon" aria-hidden="true">
+              <i data-lucide="files"></i>
+            </span>
+            <span class="drop-title">Drop PDFs</span>
+            <span class="drop-action">
+              <i data-lucide="folder-open" aria-hidden="true"></i>
+              Select PDFs
+            </span>
+          </label>
+        </section>
+
+        <section class="queue-panel" aria-labelledby="queue-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Order</p>
+              <h2 id="queue-title">Merge Queue</h2>
+            </div>
+            <div class="queue-actions">
+              <button class="ghost-button" type="button" id="addMoreButton">
+                <i data-lucide="file-plus-2" aria-hidden="true"></i>
+                Add
+              </button>
+              <button class="icon-button" type="button" id="clearButton" title="Clear queue" aria-label="Clear queue" disabled>
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <i data-lucide="file-stack" aria-hidden="true"></i>
+            <p>No PDFs selected</p>
+          </div>
+
+          <ol class="file-list" id="fileList" aria-live="polite"></ol>
+        </section>
+      </section>
+
+      <aside class="summary-panel" aria-labelledby="summary-title">
+        <div class="summary-header">
+          <p class="eyebrow">Output</p>
+          <h2 id="summary-title">Combined PDF</h2>
+        </div>
+
+        <dl class="stats-grid">
+          <div>
+            <dt>Files</dt>
+            <dd id="fileCount">0</dd>
+          </div>
+          <div>
+            <dt>Pages</dt>
+            <dd id="pageCount">0</dd>
+          </div>
+          <div>
+            <dt>Size</dt>
+            <dd id="totalSize">0 KB</dd>
+          </div>
+        </dl>
+
+        <label class="field-label" for="outputName">File name</label>
+        <div class="filename-field">
+          <input id="outputName" type="text" value="combined.pdf" spellcheck="false">
+          <i data-lucide="file-output" aria-hidden="true"></i>
+        </div>
+
+        <button class="primary-button" type="button" id="mergeButton" disabled>
+          <i data-lucide="combine" aria-hidden="true"></i>
+          Merge PDFs
+        </button>
+
+        <a class="download-button hidden" id="downloadLink" download="combined.pdf">
+          <i data-lucide="download" aria-hidden="true"></i>
+          Download PDF
+        </a>
+
+        <p class="status-text" id="statusText" role="status" aria-live="polite">Ready</p>
+      </aside>
+    </main>
+
+    <script src="vendor/pdf-lib.min.js"></script>
+    <script src="vendor/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
